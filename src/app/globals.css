@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/*
+ * Nurita brand tokens — natural green + cream.
+ * Dark green reads as "science and nature", cream keeps pages warm and
+ * distinctly non-clinical. Accent amber is used sparingly for energy/CTA.
+ */
+@theme {
+  --color-forest-50: #f2f7f1;
+  --color-forest-100: #e0ecdd;
+  --color-forest-200: #c3dabc;
+  --color-forest-300: #97bf8e;
+  --color-forest-400: #68a061;
+  --color-forest-500: #46843f;
+  --color-forest-600: #346830;
+  --color-forest-700: #2a5228;
+  --color-forest-800: #234222;
+  --color-forest-900: #1e371f;
+  --color-forest-950: #0f1f11;
+
+  --color-cream-50: #fdfbf5;
+  --color-cream-100: #faf6ea;
+  --color-cream-200: #f4ecd6;
+  --color-cream-300: #ecdfbc;
+  --color-cream-400: #e2cd99;
+
+  --color-amber-accent: #d99a2b;
+
+  --color-ink: #22301f;
+
+  --font-sans:
+    "Vazirmatn", "Vazirmatn RD", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+
+  --radius-4xl: 2rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream-50);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Subtle organic texture for hero sections — pure CSS, no image payload */
+.nurita-hero-bg {
+  background-color: var(--color-forest-950);
+  background-image:
+    radial-gradient(ellipse 60% 50% at 15% 20%, rgba(70, 132, 63, 0.35), transparent),
+    radial-gradient(ellipse 50% 40% at 85% 75%, rgba(46, 82, 40, 0.45), transparent),
+    radial-gradient(ellipse 30% 30% at 60% 10%, rgba(217, 154, 43, 0.12), transparent);
+}
+
+::selection {
+  background-color: var(--color-forest-200);
+}
