@@ -50,7 +50,11 @@ export function CalculatorView() {
   }, [form, t]);
 
   const stepError =
-    step === 1 ? errors.gender : step === 2 ? errors.age || errors.height : errors.weight;
+    step === 1
+      ? errors.gender
+      : step === 2
+        ? errors.age || errors.height || errors.weight
+        : errors.activity;
 
   function goNext() {
     if (stepError) {
@@ -149,43 +153,44 @@ export function CalculatorView() {
         )}
 
         {step === 2 && (
-          <fieldset className="space-y-6">
-            <Field
-              label={t.calculator.fields.age}
-              unit={t.calculator.fields.ageUnit}
-              value={form.age}
-              onChange={(v) => setForm((f) => ({ ...f, age: v }))}
-              error={touched ? errors.age : null}
-              min={10}
-              max={120}
-              placeholder="28"
-            />
-            <Field
-              label={t.calculator.fields.height}
-              unit={t.calculator.fields.heightUnit}
-              value={form.height}
-              onChange={(v) => setForm((f) => ({ ...f, height: v }))}
-              error={touched ? errors.height : null}
-              min={50}
-              max={250}
-              placeholder="175"
-            />
+          <fieldset>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <Field
+                label={t.calculator.fields.age}
+                unit={t.calculator.fields.ageUnit}
+                value={form.age}
+                onChange={(v) => setForm((f) => ({ ...f, age: v }))}
+                error={touched ? errors.age : null}
+                min={10}
+                max={120}
+                placeholder="28"
+              />
+              <Field
+                label={t.calculator.fields.height}
+                unit={t.calculator.fields.heightUnit}
+                value={form.height}
+                onChange={(v) => setForm((f) => ({ ...f, height: v }))}
+                error={touched ? errors.height : null}
+                min={50}
+                max={250}
+                placeholder="175"
+              />
+              <Field
+                label={t.calculator.fields.weight}
+                unit={t.calculator.fields.weightUnit}
+                value={form.weight}
+                onChange={(v) => setForm((f) => ({ ...f, weight: v }))}
+                error={touched ? errors.weight : null}
+                min={20}
+                max={300}
+                placeholder="70"
+              />
+            </div>
           </fieldset>
         )}
 
         {step === 3 && (
           <fieldset className="space-y-6">
-            <Field
-              label={t.calculator.fields.weight}
-              unit={t.calculator.fields.weightUnit}
-              value={form.weight}
-              onChange={(v) => setForm((f) => ({ ...f, weight: v }))}
-              error={touched ? errors.weight : null}
-              min={20}
-              max={300}
-              placeholder="70"
-            />
-
             <div>
               <p className="mb-3 text-sm font-bold text-forest-800">
                 {t.calculator.fields.activity}
